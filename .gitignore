@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+.env
+*.log
+
+*.tfstate
+*.tfstate.*
+.terraform/
+terraform.tfvars
+
+health_log.txt
