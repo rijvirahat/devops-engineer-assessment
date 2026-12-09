@@ -17,7 +17,7 @@ RUN pip install \
 # Stage 2: Runtime
 # =========================================================
 FROM python:3.12.8-alpine3.21
-
+RUN apk upgrade --no-cache
 LABEL org.opencontainers.image.title="DevOps Engineer Assessment"
 LABEL org.opencontainers.image.description="FastAPI service for DevOps Engineer assessment"
 LABEL org.opencontainers.image.version="1.0.0"
