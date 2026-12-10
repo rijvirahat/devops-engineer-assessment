@@ -35,7 +35,7 @@ resource "aws_iam_role" "github_actions" {
           }
 
           StringLike = {
-            "token.actions.githubusercontent.com:sub" = "repo:rijvirahat/devops-engineer-assessment:*"
+            "token.actions.githubusercontent.com:sub" = "repo:rijvirahat@143734450/devops-engineer-assessment@1490365649:ref:refs/heads/main"
           }
         }
       }

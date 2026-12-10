@@ -4,6 +4,9 @@ services:
       context: .
       dockerfile: Dockerfile
 
+    networks:
+      - monitoring
+
     image: devops-task:1.0.0
 
     container_name: devops-task
@@ -34,3 +37,6 @@ services:
 
     mem_limit: 256m
     cpus: 0.50
+networks:
+  monitoring:
+    name: monitoring

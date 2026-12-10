@@ -13,4 +13,3 @@ htmlcov/
 .terraform/
 terraform.tfvars
 
-health_log.txt
