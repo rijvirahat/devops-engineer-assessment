@@ -1,0 +1,57 @@
+groups:
+  - name: devops-assessment-alerts
+    rules:
+
+      - alert: ApplicationDown
+        expr: up{job="devops-app"} == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Application is down"
+          description: "Prometheus has been unable to scrape the application for more than 1 minute."
+
+      - alert: HighApplicationErrorRate
+        expr: |
+          (
+            sum(rate(app_http_errors_total[5m]))
+            /
+            clamp_min(sum(rate(app_http_requests_total[5m])), 0.001)
+          ) > 0.05
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "High application error rate"
+          description: "Application error rate has exceeded 5% for 5 minutes."
+
+      - alert: HostDiskUsageHigh
+        expr: |
+          100 * (
+            1 -
+            (
+              node_filesystem_avail_bytes{fstype!~"tmpfs|overlay"}
+              /
+              node_filesystem_size_bytes{fstype!~"tmpfs|overlay"}
+            )
+          ) > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Host disk usage is high"
+          description: "Filesystem usage has exceeded 80% for 5 minutes."
+
+      - alert: ContainerMemoryNearLimit
+        expr: |
+          (
+            container_memory_working_set_bytes{name!=""}
+            /
+            clamp_min(container_spec_memory_limit_bytes{name!=""}, 1)
+          ) > 0.85
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Container memory is close to its limit"
+          description: "Container memory usage has exceeded 85% of its configured limit for 5 minutes."

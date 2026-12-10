@@ -1,0 +1,76 @@
+========================================
+Timestamp: 2026-12-10T12:18:56Z
+CPU Usage: 1.28%
+Memory Usage: 74.93%
+Load Average: 0.08 0.23 0.24
+
+Disk Usage:
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  589G  439G  126G  78% /
+/dev/sda2                          2.0G  259M  1.6G  15% /boot
+/dev/sdf1                          2.0T  727G  1.2T  38% /backup
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/2767f36fd3ab8deb7562e326f96fbdc63fa774388495183942cd130bcb16bf38/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/f30e500577e1c3c0de0e80b81a7fd5f9ca04e6fd6b788b64c142faddbe49f3fd/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/890edfdb14f97b09a3a2620c42b139f03155e08b45188045a5155bb9f5766ce9/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/e1a52a4560e24fd52b00d2f7deaa6f24e29a2626ef3d00fe2bb33a82a60bb2ba/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/d438497fe3c6dd716aaa449f3df386fad163ec0e38278fca0630189f57bdd0ab/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/3718d6bd3504dd2b9d68d669c620bda0249eb952cd1e88b539ec7da8ce067109/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/027d3b82d0ec6f6bd0f0e166bb129952f82bd0ae9f97e06928048b1235e138f5/merged
+
+Top 5 Processes by Memory:
+    PID COMMAND         %MEM
+   1032 mysqld          58.7
+  23677 node             5.1
+ 105004 grafana          1.9
+ 101469 alloy            1.6
+  98110 loki             1.2
+
+{
+  "timestamp": "2026-12-10T12:19:10Z",
+  "status": "healthy",
+  "cpu_percent": 1.28,
+  "memory_percent": 74.88,
+  "load_average": "0.06 0.22 0.24",
+  "disks": [{"mount": "/", "usage_percent": 78, "size_kb": 616859712}, {"mount": "/boot", "usage_percent": 15, "size_kb": 1992552}, {"mount": "/backup", "usage_percent": 38, "size_kb": 2112646064}, {"mount": "/var/lib/docker/overlay2/2767f36fd3ab8deb7562e326f96fbdc63fa774388495183942cd130bcb16bf38/merged", "usage_percent": 78, "size_kb": 616859712}, {"mount": "/var/lib/docker/overlay2/f30e500577e1c3c0de0e80b81a7fd5f9ca04e6fd6b788b64c142faddbe49f3fd/merged", "usage_percent": 78, "size_kb": 616859712}, {"mount": "/var/lib/docker/overlay2/890edfdb14f97b09a3a2620c42b139f03155e08b45188045a5155bb9f5766ce9/merged", "usage_percent": 78, "size_kb": 616859712}, {"mount": "/var/lib/docker/overlay2/e1a52a4560e24fd52b00d2f7deaa6f24e29a2626ef3d00fe2bb33a82a60bb2ba/merged", "usage_percent": 78, "size_kb": 616859712}, {"mount": "/var/lib/docker/overlay2/d438497fe3c6dd716aaa449f3df386fad163ec0e38278fca0630189f57bdd0ab/merged", "usage_percent": 78, "size_kb": 616859712}, {"mount": "/var/lib/docker/overlay2/3718d6bd3504dd2b9d68d669c620bda0249eb952cd1e88b539ec7da8ce067109/merged", "usage_percent": 78, "size_kb": 616859712}, {"mount": "/var/lib/docker/overlay2/027d3b82d0ec6f6bd0f0e166bb129952f82bd0ae9f97e06928048b1235e138f5/merged", "usage_percent": 78, "size_kb": 616859712}],
+  "warnings": []
+}
+========================================
+Timestamp: 2026-12-10T12:19:14Z
+CPU Usage: 1.28%
+Memory Usage: 74.92%
+Load Average: 0.05 0.22 0.23
+
+Disk Usage:
+Filesystem                         Size  Used Avail Use% Mounted on
+/dev/mapper/ubuntu--vg-ubuntu--lv  589G  439G  126G  78% /
+/dev/sda2                          2.0G  259M  1.6G  15% /boot
+/dev/sdf1                          2.0T  727G  1.2T  38% /backup
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/2767f36fd3ab8deb7562e326f96fbdc63fa774388495183942cd130bcb16bf38/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/f30e500577e1c3c0de0e80b81a7fd5f9ca04e6fd6b788b64c142faddbe49f3fd/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/890edfdb14f97b09a3a2620c42b139f03155e08b45188045a5155bb9f5766ce9/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/e1a52a4560e24fd52b00d2f7deaa6f24e29a2626ef3d00fe2bb33a82a60bb2ba/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/d438497fe3c6dd716aaa449f3df386fad163ec0e38278fca0630189f57bdd0ab/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/3718d6bd3504dd2b9d68d669c620bda0249eb952cd1e88b539ec7da8ce067109/merged
+overlay                            589G  439G  126G  78% /var/lib/docker/overlay2/027d3b82d0ec6f6bd0f0e166bb129952f82bd0ae9f97e06928048b1235e138f5/merged
+
+Top 5 Processes by Memory:
+    PID COMMAND         %MEM
+   1032 mysqld          58.7
+  23677 node             5.1
+ 105004 grafana          1.9
+ 101469 alloy            1.6
+  98110 loki             1.2
+
+[WARNING] CPU usage 1.28% exceeds threshold 1%
+[WARNING] Memory usage 74.92% exceeds threshold 1%
+[WARNING] Disk usage on / is 78% (threshold 1%)
+[WARNING] Disk usage on /boot is 15% (threshold 1%)
+[WARNING] Disk usage on /backup is 38% (threshold 1%)
+[WARNING] Disk usage on /var/lib/docker/overlay2/2767f36fd3ab8deb7562e326f96fbdc63fa774388495183942cd130bcb16bf38/merged is 78% (threshold 1%)
+[WARNING] Disk usage on /var/lib/docker/overlay2/f30e500577e1c3c0de0e80b81a7fd5f9ca04e6fd6b788b64c142faddbe49f3fd/merged is 78% (threshold 1%)
+[WARNING] Disk usage on /var/lib/docker/overlay2/890edfdb14f97b09a3a2620c42b139f03155e08b45188045a5155bb9f5766ce9/merged is 78% (threshold 1%)
+[WARNING] Disk usage on /var/lib/docker/overlay2/e1a52a4560e24fd52b00d2f7deaa6f24e29a2626ef3d00fe2bb33a82a60bb2ba/merged is 78% (threshold 1%)
+[WARNING] Disk usage on /var/lib/docker/overlay2/d438497fe3c6dd716aaa449f3df386fad163ec0e38278fca0630189f57bdd0ab/merged is 78% (threshold 1%)
+[WARNING] Disk usage on /var/lib/docker/overlay2/3718d6bd3504dd2b9d68d669c620bda0249eb952cd1e88b539ec7da8ce067109/merged is 78% (threshold 1%)
+[WARNING] Disk usage on /var/lib/docker/overlay2/027d3b82d0ec6f6bd0f0e166bb129952f82bd0ae9f97e06928048b1235e138f5/merged is 78% (threshold 1%)
+
