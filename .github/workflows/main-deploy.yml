@@ -13,6 +13,8 @@ permissions:
 env:
   REGISTRY: ghcr.io
   IMAGE_NAME: ${{ github.repository }}
+  AWS_REGION: ap-southeast-2
+  EC2_INSTANCE_ID: i-08240aa687bb2a700
 
 jobs:
   build:
@@ -81,13 +83,13 @@ jobs:
         uses: aws-actions/configure-aws-credentials@v4
         with:
           role-to-assume: arn:aws:iam::432992901837:role/github-actions-devops-assessment
-          aws-region: ap-southeast-2
+          aws-region: ${{ env.AWS_REGION }}
 
       - name: Deploy new image through SSM
         id: deploy
         shell: bash
         env:
-          INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+          INSTANCE_ID: ${{ env.EC2_INSTANCE_ID }}
           IMAGE: ghcr.io/${{ github.repository }}:${{ needs.build.outputs.image_tag }}
           APP_VERSION: ${{ needs.build.outputs.image_tag }}
         run: |
@@ -134,7 +136,7 @@ jobs:
         continue-on-error: true
         shell: bash
         env:
-          INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+          INSTANCE_ID: ${{ env.EC2_INSTANCE_ID }}
         run: |
           set -euo pipefail
 
@@ -169,7 +171,7 @@ jobs:
         if: steps.smoke.outcome == 'failure'
         shell: bash
         env:
-          INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
+          INSTANCE_ID: ${{ env.EC2_INSTANCE_ID }}
         run: |
           set -euo pipefail
 
