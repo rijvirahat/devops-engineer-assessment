@@ -89,27 +89,37 @@ jobs:
         env:
           INSTANCE_ID: ${{ vars.EC2_INSTANCE_ID }}
           IMAGE: ghcr.io/${{ github.repository }}:${{ needs.build.outputs.image_tag }}
+          APP_VERSION: ${{ needs.build.outputs.image_tag }}
         run: |
           set -euo pipefail
 
           echo "Deploying ${IMAGE}"
 
+          PARAMETERS=$(cat <<EOF
+          {
+            "commands": [
+              "set -e",
+              "PREVIOUS_IMAGE=\$(docker inspect devops-task --format='{{.Config.Image}}' 2>/dev/null || true)",
+              "echo \"\$PREVIOUS_IMAGE\" > /tmp/devops-previous-image",
+              "docker pull ${IMAGE}",
+              "docker rm -f devops-task 2>/dev/null || true",
+              "docker run -d --name devops-task --restart unless-stopped -p 8080:8080 -e APP_PORT=8080 -e ENVIRONMENT=production -e APP_VERSION=${APP_VERSION} ${IMAGE}"
+            ]
+          }
+          EOF
+          )
+
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "${INSTANCE_ID}" \
             --document-name "AWS-RunShellScript" \
             --comment "Deploy ${IMAGE}" \
-            --parameters commands="[
-              \"set -e\",
-              \"PREVIOUS_IMAGE=\\$(docker inspect devops-task --format='{{.Config.Image}}' 2>/dev/null || true)\",
-              \"echo \\${PREVIOUS_IMAGE} > /tmp/devops-previous-image\",
-              \"docker pull ${IMAGE}\",
-              \"docker rm -f devops-task 2>/dev/null || true\",
-              \"docker run -d --name devops-task --restart unless-stopped -p 8080:8080 -e APP_PORT=8080 -e ENVIRONMENT=production -e APP_VERSION=${{ needs.build.outputs.image_tag }} ${IMAGE}\"
-            ]" \
+            --parameters "${PARAMETERS}" \
             --query "Command.CommandId" \
             --output text)
 
           echo "command_id=${COMMAND_ID}" >> "$GITHUB_OUTPUT"
+
+          echo "Waiting for deployment command..."
 
           aws ssm wait command-executed \
             --command-id "${COMMAND_ID}" \
@@ -165,18 +175,25 @@ jobs:
 
           echo "Smoke test failed. Starting rollback."
 
+          PARAMETERS=$(cat <<'EOF'
+          {
+            "commands": [
+              "set -e",
+              "PREVIOUS_IMAGE=$(cat /tmp/devops-previous-image 2>/dev/null || true)",
+              "test -n \"$PREVIOUS_IMAGE\"",
+              "docker pull \"$PREVIOUS_IMAGE\"",
+              "docker rm -f devops-task 2>/dev/null || true",
+              "docker run -d --name devops-task --restart unless-stopped -p 8080:8080 -e APP_PORT=8080 -e ENVIRONMENT=production \"$PREVIOUS_IMAGE\""
+            ]
+          }
+          EOF
+          )
+
           COMMAND_ID=$(aws ssm send-command \
             --instance-ids "${INSTANCE_ID}" \
             --document-name "AWS-RunShellScript" \
             --comment "Rollback failed deployment" \
-            --parameters commands="[
-              \"set -e\",
-              \"PREVIOUS_IMAGE=\\$(cat /tmp/devops-previous-image 2>/dev/null || true)\",
-              \"test -n \\\"\\${PREVIOUS_IMAGE}\\\"\",
-              \"docker pull \\${PREVIOUS_IMAGE}\",
-              \"docker rm -f devops-task 2>/dev/null || true\",
-              \"docker run -d --name devops-task --restart unless-stopped -p 8080:8080 -e APP_PORT=8080 -e ENVIRONMENT=production \\${PREVIOUS_IMAGE}\"
-            ]" \
+            --parameters "${PARAMETERS}" \
             --query "Command.CommandId" \
             --output text)
 
@@ -191,3 +208,4 @@ jobs:
           echo "Rollback completed."
 
           exit 1
+
